@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Auth\Authenticatable;
@@ -31,5 +32,23 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
     public function getJWTCustomClaims()
     {
         return [];
+    }
+
+    /** -----Relationship----- */
+    /**
+     * Get the posts for the user.
+     * ini untuk menghubungkan model User dengan Model Post
+     */
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
+        public function comments()
+    {
+        return $this->hasMany('App\Models\Comment');
+    }
+        public function profile()
+    {
+        return $this->hasOne('App\Models\Profile');
     }
 }

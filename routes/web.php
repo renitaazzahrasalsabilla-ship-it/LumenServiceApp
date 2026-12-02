@@ -137,6 +137,13 @@ $router->group(['middleware' => ['auth:api']], function ($router) {
     $router->get('/posts/{id}', 'PostsController@show');
     $router->put('/posts/{id}', 'PostsController@update');
     $router->delete('/posts/{id}', 'PostsController@destroy');
+
+    // comment (harus login)
+    $router->post('/post/{postId}/comments', 'CommentsController@store');
+
+    // profile (harus login)
+    $router->get('/profile', 'ProfilesController@show');
+    $router->post('/profile', 'ProfilesController@store');
 });
 
 $router->get('/tags', 'TagsController@index');
@@ -156,15 +163,15 @@ $router->group(['prefix' => 'auth'], function () use ($router) {
     $router->post('/register', 'AuthController@register');
     $router->post('/login', 'AuthController@login');
     $router->delete('logout', 'AuthController@logout');
-     
+
     $router->get('/me', ['middleware' => 'auth:api', function () {
         return response()->json(auth()->user());
     }]);
 });
 
-
-// Public Endpoint
+// public routing
 $router->get('/public/posts', 'Public\PostsController@index');
 $router->get('/public/post/{postID}', 'Public\PostsController@show');
 $router->post('/public/posts', 'Public\PostsController@create');
 
+$router->get('/public/post/{postId}/comments', 'CommentsController@index');

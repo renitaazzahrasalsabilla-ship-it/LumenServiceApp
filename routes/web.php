@@ -141,9 +141,15 @@ $router->group(['middleware' => ['auth:api']], function ($router) {
     // comment (harus login)
     $router->post('/post/{postId}/comments', 'CommentsController@store');
 
-    // profile (harus login)
-    $router->get('/profile', 'ProfilesController@show');
-    $router->post('/profile', 'ProfilesController@store');
+    // profile P11 (nama method diganti)
+    $router->get('/profile', 'ProfilesController@showMine');
+    $router->post('/profile', 'ProfilesController@storeMine');
+
+    // profile P12 (upload media)
+    $router->post('/profiles', 'ProfilesController@store');
+
+    // upload image post (harus login)
+    $router->post('/posts/{postId}/image', 'PostImagesController@store');
 });
 
 $router->get('/tags', 'TagsController@index');
@@ -175,3 +181,10 @@ $router->get('/public/post/{postID}', 'Public\PostsController@show');
 $router->post('/public/posts', 'Public\PostsController@create');
 
 $router->get('/public/post/{postId}/comments', 'CommentsController@index');
+
+// profile routing
+$router->get('/profile/{userId}', 'ProfilesController@show');
+$router->get('/profile/image/{imageName}', 'ProfilesController@image');
+
+// post image (public)
+$router->get('/public/post-image/{imageName}', 'PostImagesController@show');
